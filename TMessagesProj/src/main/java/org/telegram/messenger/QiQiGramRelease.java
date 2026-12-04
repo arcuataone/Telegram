@@ -24,9 +24,13 @@ public final class QiQiGramRelease {
             return number <= Integer.MAX_VALUE ? (int) number : -1;
         } catch (NumberFormatException e) { return -1; }
     }
-    // The first stable release retains a tag that the 0.05 updater can read.
+    // Stable releases retain tags that older updaters can read.
     public static String displayVersion(String version) {
-        return "1.00".equals(version) ? "1.0.0" : version;
+        switch (version) {
+            case "1.00": return "1.0.0";
+            case "1.01": return "1.0.1";
+            default: return version;
+        }
     }
 
     public static boolean assetUrl(String url, String tag) {

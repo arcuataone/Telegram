@@ -20,6 +20,11 @@ public class QiQiGramReleaseTest {
   ok(firstStable.number == 100);
   ok(firstStable.version.equals("1.0.0"));
   ok(firstStable.apkUrl.endsWith("/v1.00/qiqigram-1.00-beta-arm64-v8a.apk"));
+  JSONObject patch = release("v1.01", false, "arm64-v8a", true).put("prerelease", false);
+  QiQiGramRelease nextStable = QiQiGramRelease.latest(new JSONArray().put(stable).put(patch));
+  ok(nextStable.number == 101);
+  ok(nextStable.version.equals("1.0.1"));
+  ok(nextStable.apkUrl.endsWith("/v1.01/qiqigram-1.01-beta-arm64-v8a.apk"));
   for(String bad:new String[]{"v0.3","../0.03","v999999999999999999999.00","junk"})ok(QiQiGramRelease.versionNumber(bad)==-1);
   JSONArray releases=new JSONArray().put(release("v0.10",false,"arm64-v8a",true)).put(release("v0.09",false,"arm64-v8a",true))
    .put(release("v0.99",true,"arm64-v8a",true)).put(release("v0.98",false,"x86",true)).put(release("v0.97",false,"arm64-v8a",false));
